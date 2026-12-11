@@ -4,7 +4,7 @@ An offline isometric tower-defense and base-building game for iPhone and iPad, i
 
 ## Play
 
-Open `index.html` in a browser (serve the folder with any static server, e.g. `python3 -m http.server`). On a desktop browser the game shows inside an iPhone preview frame; add `?frame=0` to the URL for full window.
+Open `index.html` in a browser (serve the folder with any static server, e.g. `python3 -m http.server`). The game fills the window. Add `?frame=1` to the URL to preview it inside an iPhone frame on a desktop.
 
 ## Story
 
