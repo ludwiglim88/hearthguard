@@ -67,6 +67,7 @@ setTimeout(function(){
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Hearthguard">
+<meta name="theme-color" content="#2a86c6">
 <title>Hearthguard: Village Defense</title>
 <meta name="claude:search" content="A touch-friendly isometric village-building tower defense game for iPhone and iPad. Players place and upgrade cannons, archer towers, mortars, arcane towers, walls, gold mines and mana pumps, then defend against waves of cartoon raiders. Bright meadow-green island with chunky hand-drawn buildings, in the style of mobile base-builder strategy games. Plays offline in the browser and saves progress on the device.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -177,8 +178,8 @@ body:has(#m.on) #toast{top:calc(var(--sa-t) + 6px)!important;bottom:auto!importa
 </head>
 <body>
 <style>
-#bg,#gl{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;display:block}
-#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#bg,#gl{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;pointer-events:none;display:block}
+#c{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;touch-action:none;display:block}
 .hud{position:fixed;z-index:2;display:flex;gap:8px}
 .tl{top:calc(var(--sa-t) + 10px);left:calc(var(--sa-l) + 10px);flex-direction:column;align-items:flex-start}
 .tr{top:calc(var(--sa-t) + 10px);right:calc(var(--sa-r) + 10px);flex-direction:column;align-items:flex-end}
@@ -852,7 +853,7 @@ function drawGround(){if(!groundC)buildGround();g.drawImage(groundC.c,groundC.mi
 
 /* ---------- camera ---------- */
 const cam={z:.6,ox:0,oy:0};
-function resize(){W=innerWidth;H=innerHeight;DPR=Math.min(devicePixelRatio||1,2);cv.width=W*DPR;cv.height=H*DPR;}
+function resize(){const _r=cv.getBoundingClientRect();W=Math.round(Math.max(_r.width,innerWidth))||innerWidth;H=Math.round(Math.max(_r.height,innerHeight,document.documentElement.clientHeight))||innerHeight;DPR=Math.min(devicePixelRatio||1,2);cv.width=W*DPR;cv.height=H*DPR;}
 function fit(){cam.z=clamp(Math.min(W/1100,H/760),.62,1.25);cam.ox=W/2;cam.oy=H/2-N*16*cam.z+10;}
 function clampCam(){const z=cam.z;cam.ox=clamp(cam.ox,W/2-(N+8)*30*z,W/2+(N+8)*30*z);cam.oy=clamp(cam.oy,H/2-(N+8)*30*z,H/2+8*16*z);}
 const toWorld=(sx,sy)=>[(sx-cam.ox)/cam.z,(sy-cam.oy)/cam.z];
@@ -2337,7 +2338,7 @@ S=load()||fresh();S.mod=S.mod||{};if(S.raidPending){if(S.tut&&typeof S.tut==='ob
  for(const b of S.b)if(DEF[b.t].prod&&b.lv>=1&&!b.busy&&!b.broken){const add=prodOf(b)*mins;if(add>1)any=1;b.st=Math.min(mineCap(b),(b.st||0)+add);}
  if(any&&mins>1)setTimeout(()=>toast('Welcome back! Your mines and pumps kept working.'),600);})();
 reindex();if(!S.obs.length&&!S.obsInit){S.obsInit=1;for(let i=0;i<14;i++)spawnObstacle();}resize();fit();ui();$('modb').classList.toggle('hot',Object.values(S.mod).some(Boolean));
-addEventListener('resize',()=>{resize();clampCam();});
+window.visualViewport&&visualViewport.addEventListener('resize',()=>dispatchEvent(new Event('resize')));addEventListener('orientationchange',()=>setTimeout(()=>dispatchEvent(new Event('resize')),300));setTimeout(()=>dispatchEvent(new Event('resize')),600);addEventListener('resize',()=>{resize();clampCam();});
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode!=='raid')save();});
 {const fresh0=!load();if(fresh0)S.daily={last:todayStr(),streak:1};/* intro, story prologue, hero pick and tutorial run in the story script (end of file) */
  const go=()=>{if(window.HGStory){HGStory.boot(fresh0);return;}const el=$('hgIntro');if(el)el.remove();document.body.classList.remove('hgHud');if(fresh0){S.tut=1;setTimeout(()=>chooseHero(()=>openHelp(true)),400);}else if(!S.hero)setTimeout(()=>chooseHero(),500);else setTimeout(()=>{if(!$('m').classList.contains('on'))dailyCheck();},900);};
