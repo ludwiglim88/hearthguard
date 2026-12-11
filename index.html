@@ -77,13 +77,13 @@ html.safix #bg,html.safix #gl,html.safix #c{height:100%!important;width:100%!imp
 <script>
 (function(){
   var st=navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
-  if(!st)return;
+  window.__hgVP=function(){return {st:false,iw:innerWidth,ih:innerHeight,sw:screen.width,sh:screen.height,fix:false};};if(!st)return;
   function fit(){
     var port=innerHeight>=innerWidth,full=port?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width),gap=full-innerHeight,h=document.documentElement;
-    if(gap>12&&gap<90){h.style.setProperty('--fullH',full+'px');h.classList.add('safix');}
+    if(gap>=0&&gap<140){h.style.setProperty('--fullH',full+'px');h.classList.add('safix');}
     else{h.classList.remove('safix');}
   }
-  fit();addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,300);});
+  window.__hgVP=function(){return {st:!!st,iw:innerWidth,ih:innerHeight,sw:screen.width,sh:screen.height,fix:document.documentElement.classList.contains('safix')};};fit();addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,300);});
 })();
 </script>
 
@@ -2458,7 +2458,7 @@ window.openSettings=function(keep){const S=S_();S.prefs=S.prefs||{};const p=S.pr
   +'<div class="set-sec"><h4>Feel</h4><div class="set-row"><span><b>Vibration</b><small>Short buzz on taps and big hits</small></span><button class="sw'+(p.noVib?'':' on')+'" data-vib="1" role="switch" aria-checked="'+!p.noVib+'" aria-label="Vibration"></button></div></div>'
   +'<div class="set-sec"><h4>Village</h4><div class="set-row"><span><b>Start over</b><small>Deletes this village and all progress</small></span><button class="btn r" data-go="askreset">Reset</button></div></div>'
   +'<div class="set-sec"><h4>Cheats</h4><div class="set-row"><span><b>Show cheat menu</b><small>For testing: god mode, free resources and more</small></span><button class="sw'+(p.cheats?' on':'')+'" data-cheat="1" role="switch" aria-checked="'+!!p.cheats+'" aria-label="Show cheat menu"></button></div><div id="cheatbox"></div></div>'
-  +'<p class="set-ver">Hearthguard · version 1.0</p>');
+  +'<p class="set-ver">Hearthguard · version 1.2<br><small id="vpdiag" style="opacity:.7"></small></p>')+(setTimeout(()=>{const d=document.getElementById('vpdiag'),v=window.__hgVP&&__hgVP();if(d&&v)d.textContent='Screen '+v.sw+'×'+v.sh+' · view '+v.iw+'×'+v.ih+(v.st?' · home screen':'')+(v.fix?' · full-screen fix on':'');},50),'')+('');
   if(p.cheats){const cb=document.getElementById('cheatbox');if(cb)cb.innerHTML='<div class="cheat-in">'+chtml+'</div>';}
   if(keep){const el=document.querySelector('#mc .body')||document.getElementById('mc');el.scrollTop=sc;}
 };
