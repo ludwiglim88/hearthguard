@@ -67,7 +67,26 @@ setTimeout(function(){
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Hearthguard">
-<meta name="theme-color" content="#2a86c6">
+<style>
+/* iOS Home Screen apps can report a viewport that is short by the status-bar height:
+   make the body the full-screen containing block for every fixed layer. */
+html.safix,html.safix body{height:var(--fullH)!important}
+html.safix body{position:fixed;top:0;left:0;right:0;transform:translateZ(0);overflow:hidden}
+html.safix #bg,html.safix #gl,html.safix #c{height:100%!important;width:100%!important}
+</style>
+<script>
+(function(){
+  var st=navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+  if(!st)return;
+  function fit(){
+    var port=innerHeight>=innerWidth,full=port?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width),gap=full-innerHeight,h=document.documentElement;
+    if(gap>12&&gap<90){h.style.setProperty('--fullH',full+'px');h.classList.add('safix');}
+    else{h.classList.remove('safix');}
+  }
+  fit();addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,300);});
+})();
+</script>
+
 <title>Hearthguard: Village Defense</title>
 <meta name="claude:search" content="A touch-friendly isometric village-building tower defense game for iPhone and iPad. Players place and upgrade cannons, archer towers, mortars, arcane towers, walls, gold mines and mana pumps, then defend against waves of cartoon raiders. Bright meadow-green island with chunky hand-drawn buildings, in the style of mobile base-builder strategy games. Plays offline in the browser and saves progress on the device.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -853,7 +872,7 @@ function drawGround(){if(!groundC)buildGround();g.drawImage(groundC.c,groundC.mi
 
 /* ---------- camera ---------- */
 const cam={z:.6,ox:0,oy:0};
-function resize(){const _r=cv.getBoundingClientRect();W=Math.round(Math.max(_r.width,innerWidth))||innerWidth;H=Math.round(Math.max(_r.height,innerHeight,document.documentElement.clientHeight))||innerHeight;DPR=Math.min(devicePixelRatio||1,2);cv.width=W*DPR;cv.height=H*DPR;}
+function resize(){const _r=cv.getBoundingClientRect();W=Math.round(Math.max(_r.width,innerWidth))||innerWidth;H=Math.round(Math.max(_r.height,innerHeight))||innerHeight;DPR=Math.min(devicePixelRatio||1,2);cv.width=W*DPR;cv.height=H*DPR;}
 function fit(){cam.z=clamp(Math.min(W/1100,H/760),.62,1.25);cam.ox=W/2;cam.oy=H/2-N*16*cam.z+10;}
 function clampCam(){const z=cam.z;cam.ox=clamp(cam.ox,W/2-(N+8)*30*z,W/2+(N+8)*30*z);cam.oy=clamp(cam.oy,H/2-(N+8)*30*z,H/2+8*16*z);}
 const toWorld=(sx,sy)=>[(sx-cam.ox)/cam.z,(sy-cam.oy)/cam.z];
