@@ -6,6 +6,10 @@ An offline isometric tower-defense and base-building game for iPhone and iPad, i
 
 Open `index.html` in a browser (serve the folder with any static server, e.g. `python3 -m http.server`). The game fills the window. Add `?frame=1` to the URL to preview it inside an iPhone frame on a desktop.
 
+## Mac app
+
+A native macOS app lives in `macos/`: open `macos/Hearthguard.xcodeproj` in Xcode and press Run. See `macos/README.md`.
+
 ## Story
 
 John Thomas rebuilds his village around the Hearth, an ancient flame his grandfather kept, and defends it from the Ember Clans night after night.
