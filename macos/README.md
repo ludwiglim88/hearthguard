@@ -2,7 +2,18 @@
 
 A native macOS app (SwiftUI + WKWebView) that runs Hearthguard in its own window, fully offline.
 
-## Run it
+## Quick install (no Xcode needed)
+
+In Terminal:
+
+```sh
+git clone https://github.com/ludwiglim88/hearthguard ~/hearthguard
+bash ~/hearthguard/macos/build-app.sh
+```
+
+This builds the app (with Xcode if you have it, otherwise the Command Line Tools), installs it to `~/Applications/Hearthguard.app` and opens it. Run the script again after `git pull` to update.
+
+## Run it from Xcode
 
 1. Open `macos/Hearthguard.xcodeproj` in Xcode 15 or later (macOS 13 Ventura or later).
 2. Choose the **Hearthguard** scheme and **My Mac**, then press **Run** (⌘R).
